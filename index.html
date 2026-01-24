@@ -3,9 +3,59 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Design Builder Pro</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1>Hello ji updated;</h1>
+
+    <div class="app-layout">
+        <div class="sidebar">
+            <div class="section">
+                <div class="section-title">Components</div>
+                <div class="grid-2">
+                    <button onclick="editor.addShape('rectangle')">Rectangle</button>
+                    <button onclick="editor.addShape('circle')">Circle</button>
+                    <button onclick="editor.addText()">Text Box</button>
+                </div>
+            </div>
+
+            <div class="section" style="flex: 1; overflow-y: auto;">
+                <div class="section-title">Properties</div>
+                <div id="properties-panel">
+                    <div style="color: #999; font-size: 13px; padding: 10px; text-align: center;">
+                        Select an element to edit
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <button class="btn-primary" onclick="editor.exportJSON()">Export JSON</button>
+                <button class="btn-primary" style="background: #10b981;" onclick="editor.exportHTML()">Export HTML</button>
+                <input type="file" id="loadJson" style="display:none" onchange="editor.loadJSON(this)">
+                <button onclick="document.getElementById('loadJson').click()" style="width: 100%; margin-top: 5px;">Load Project</button>
+            </div>
+        </div>
+
+        <div class="workspace">
+            <div class="top-bar">
+                <span><strong>Canvas</strong> 800 x 600</span>
+                <label style="font-size: 13px; display: flex; align-items: center; gap: 5px;">
+                    <input type="checkbox" checked onchange="editor.toggleGrid(this)"> Show Grid
+                </label>
+            </div>
+            <div class="canvas-container">
+                <div id="canvas"></div>
+            </div>
+        </div>
+
+        <div class="sidebar" style="width: 220px; border-right: none; border-left: 1px solid var(--border);">
+            <div class="section">
+                <div class="section-title">Layers</div>
+            </div>
+            <div id="layers-list" style="flex: 1; overflow-y: auto;"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
 </body>
 </html>
